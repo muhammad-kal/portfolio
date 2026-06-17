@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Haikal | Gamedev & Tech Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Konfigurasi dasar untuk efek 3D (Tidak diganggu gugat) */
+        .perspective-container {
+            perspective: 1000px;
+        }
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease, box-shadow 0.2s ease;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+
+        /* Grid Overlay & Smooth Scroll untuk estetika tambahan */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased flex justify-center relative overflow-x-hidden">
+
+    <div class="fixed top-0 left-0 w-full h-full z-[-2] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/20 via-slate-950 to-slate-950 pointer-events-none"></div>
+
+    <main class="flex min-h-screen w-full max-w-7xl flex-col gap-8 lg:gap-14 px-4 md:px-20 lg:px-36 py-10 lg:py-20 relative z-10">
+        
+        <div class="flex flex-col-reverse justify-between items-start gap-5 sm:flex-row sm:items-center border-b border-slate-800 pb-6">
+            <div>
+                <h1 class="text-2xl lg:text-4xl font-bold tracking-tight bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
+                    Muhammad Haikal
+                </h1>
+                <p class="text-sm lg:text-lg text-slate-400 mt-1">
+                    Game Programmer & Tech Developer | Portfolio Showcase
+                </p>
+            </div>
+            <a href="https://github.com/muhammad-kal" target="_blank" class="whitespace-nowrap rounded-md font-medium transition-colors border border-slate-700 bg-slate-900 hover:bg-slate-800 h-10 px-4 py-2 flex items-center justify-center gap-2 text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                GitHub
+            </a>
+        </div>
+
+        <section class="flex flex-col items-start pt-4 pb-8">
+            <h2 class="text-4xl lg:text-6xl font-black mb-4 tracking-tight">
+                Hi — I'm <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300">Haikal.</span>
+            </h2>
+            <p class="text-lg text-slate-400 max-w-2xl mb-10 leading-relaxed">
+                Final-year student at Universitas Negeri Semarang and current Intern at Gameloft in Yogyakarta. I create games, implement machine learning models, and build robust technical tools.
+            </p>
+
+            <div class="flex flex-wrap gap-4 w-full">
+                <div class="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-xl p-5 min-w-[160px] flex-1 sm:flex-none hover:border-blue-500/50 transition-colors">
+                    <div class="text-2xl font-bold text-blue-400 mb-1">Languages</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-widest">C++ / C# / Python</div>
+                </div>
+                <div class="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-xl p-5 min-w-[160px] flex-1 sm:flex-none hover:border-indigo-500/50 transition-colors">
+                    <div class="text-2xl font-bold text-indigo-400 mb-1">Engines</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-widest">Unity / Unreal / Godot</div>
+                </div>
+                <div class="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-xl p-5 min-w-[160px] flex-1 sm:flex-none hover:border-cyan-500/50 transition-colors">
+                    <div class="text-2xl font-bold text-cyan-400 mb-1">Specialty</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-widest">Gameplay & ML Vision</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="w-full">
+            <div class="flex items-center gap-3 mb-6">
+                <h3 class="text-2xl font-bold">Selected Projects</h3>
+                <div class="h-px bg-gradient-to-r from-blue-500 to-transparent flex-1 opacity-50"></div>
+            </div>
+
+            <div class="inline-flex h-12 items-center justify-center rounded-lg bg-slate-900 p-1 text-slate-400 gap-x-1 border border-slate-800 overflow-x-auto max-w-full" role="tablist">
+                <button onclick="switchTab('unity')" id="btn-unity" type="button" role="tab" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-4 py-1.5 font-medium transition-all text-sm md:text-base bg-blue-600 text-white shadow-sm">
+                    Unity
+                </button>
+                <button onclick="switchTab('unreal')" id="btn-unreal" type="button" role="tab" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-4 py-1.5 font-medium transition-all text-sm md:text-base hover:text-slate-200">
+                    Unreal Engine
+                </button>
+                <button onclick="switchTab('godot')" id="btn-godot" type="button" role="tab" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-4 py-1.5 font-medium transition-all text-sm md:text-base hover:text-slate-200">
+                    Godot
+                </button>
+                <button onclick="switchTab('native')" id="btn-native" type="button" role="tab" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-4 py-1.5 font-medium transition-all text-sm md:text-base hover:text-slate-200">
+                    Native
+                </button>
+                <button onclick="switchTab('python')" id="btn-python" type="button" role="tab" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-4 py-1.5 font-medium transition-all text-sm md:text-base hover:text-slate-200">
+                    Python / ML
+                </button>
+            </div>
+
+            <div class="mt-8 lg:mt-12">
+                
+                <!-- UNITY -->
+                <div id="panel-unity" class="tab-panel perspective-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- GF3 -->
+                    <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <img alt="Gameplay Preview" src="guardian-flat.gif" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">UNITY</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-blue-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                C#
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">Guardian Forest Reborn</div>
+                                <div class="text-xs text-slate-400">Mekanik pergerakan cepat dengan optimasi memori objek pooling.</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    Game Programmer - Technical Art - GD
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 3 Months
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- GF3 -END-->
+
+                    <!-- Prambanan Rush! -->
+                    <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <img alt="Gameplay Preview" src="prambanan-rush.gif" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">UNITY</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-blue-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                C#
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">Prambanan Rush!</div>
+                                <div class="text-xs text-slate-400">A fast-paced 3D stylized game built in Unity where players act as a supernatural being racing against time to procedurally build 1,000 temples before dawn.</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    Group Project - Game Programmer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 3 Months
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Prambanan Rush!  End-->
+                </div>
+                
+
+                <!-- Uunreal -->
+                <div id="panel-unreal" class="tab-panel perspective-container hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+                    <!-- card -->
+                    <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <img alt="Gameplay Preview" src="procedural.png" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">UE5</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-amber-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                Blueprint
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">Procedural Terrain Generator</div>
+                                <div class="text-xs text-slate-400">Simple sky-diving game implemented with procedural terrain generator.</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    Core Programmer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 1 Week
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Card -->
+
+                    <!-- card -->
+                    <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <img alt="Gameplay Preview" src="https://raw.githubusercontent.com/donigna/UnityShader/main/GIF/Outline.gif" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">UE5</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-amber-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                HLSL
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">Outline Shader Effect</div>
+                                <div class="text-xs text-slate-400">Simple outline shader implemented through Shader Pipeline</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    Core Programmer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 1 Week
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Card -->
+                    
+                    <!-- card -->
+                    <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <img alt="Gameplay Preview" src="https://raw.githubusercontent.com/donigna/UnityShader/main/GIF/Scanline.gif" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">UE5</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-amber-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                C++
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">Scanline Framework</div>
+                                <div class="text-xs text-slate-400">Simple scanline for displaying item in UE</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    Core Programmer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 1 Week
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Card -->
+
+                    <!-- card -->
+                    <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <img alt="Gameplay Preview" src="https://raw.githubusercontent.com/donigna/UnityShader/main/GIF/Dissolve.gif" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">UE5</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-amber-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                HLSL
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">Dissolve Shader Effect</div>
+                                <div class="text-xs text-slate-400">Simple outline shader implemented through Shader Pipeline.</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    Core Programmer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 1 Week
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Card -->
+
+
+                </div>
+
+                <!-- godot -->
+                <div id="panel-godot" class="tab-panel perspective-container hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- card -->
+                    <!-- <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <img alt="Gameplay Preview" src="https://raw.githubusercontent.com/donigna/UnityShader/main/GIF/Outline.gif" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">GODOT</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-cyan-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                C#
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">2D Physics Platformer</div>
+                                <div class="text-xs text-slate-400">Kustomisasi CharacterBody2D untuk kontrol pergerakan karakter yang presisi.</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    Solo Developer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 3 Minggu
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                    <!-- end card -->
+
+                    <!-- green depths -->
+                    <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <img alt="Gameplay Preview" src="green-depths.gif" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">GODOT</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-cyan-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                GDScript
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">Green Depths</div>
+                                <div class="text-xs text-slate-400">An 8-bit stylized 2D submarine survival game, challenging players to rescue submerged survivors while managing oxygen levels.</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    Solo Developer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 3 Weeks
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- green dpeths end -->
+                </div>
+                <!-- Native -->
+                <div id="panel-native" class="tab-panel perspective-container hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    
+                    <!-- CARD -->
+                    <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <img alt="Gameplay Preview" src="collision-det.png" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">NATIVE</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-emerald-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                C++
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">Collision Detection Tool</div>
+                                <div class="text-xs text-slate-400">Simple collision detection tool for developing simple games using native C++.</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    Programmer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 1 Week
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END CARD -->
+
+                     <!-- CARD -->
+                     <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <img alt="Gameplay Preview" src="dapper-runner.png" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">NATIVE</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-emerald-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                C++
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">Native Runner</div>
+                                <div class="text-xs text-slate-400">Simple endless running game made using native C++ and Raylib Framework </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    Programmer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 1 Week
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END CARD -->
+
+                    <!-- CARD -->
+                    <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <img alt="Gameplay Preview" src="rpg-sim.png" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">NATIVE</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-emerald-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                C++
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">Sim(ple)-RPG</div>
+                                <div class="text-xs text-slate-400">Very simple Top-down RPG game, made with Raylib.</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    Programmer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 1 Week
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END CARD -->
+                     <!-- CARD -->
+                    <!-- <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <img alt="Gameplay Preview" src="https://raw.githubusercontent.com/donigna/UnityShader/main/GIF/Scanline.gif" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">NATIVE</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-emerald-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                CV
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">TanamAI Vision</div>
+                                <div class="text-xs text-slate-400">Deteksi penyakit & hama tanaman pangan menggunakan Computer Vision.</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    ML Developer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 3 Bulan
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                    <!-- END CARD -->
+
+                </div>
+                <!-- python -->
+                <div id="panel-python" class="tab-panel perspective-container hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <img alt="Gameplay Preview" src="result-tanamai.png" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">PYTHON</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-emerald-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                CV
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">TanamAI Vision</div>
+                                <div class="text-xs text-slate-400">A web application utilizing MobileNetV2 machine learning to detect diseases and pests in primary food crops via image uploads, offering comprehensive organic and inorganic solutions.</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    ML Developer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 1 Month
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- card -->
+                    <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <!-- <img alt="Gameplay Preview" src="" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300"> -->
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">PYTHON</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-emerald-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                CV
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">Scientific Journal</div>
+                                <div class="text-xs text-slate-400">Processed 13,169 tweets and achieved a 90% peak classification accuracy using Bernoulli Naïve Bayes, successfully establishing the foundation for an automated censorship system to combat toxic social media content.</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    ML Developer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 3 Months
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end card -->
+
+                    <!-- card -->
+                    <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <!-- <img alt="Gameplay Preview" src="" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300"> -->
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">PYTHON</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-emerald-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                RF
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">Jakarta Flood Risk Predictive Analytics</div>
+                                <div class="text-xs text-slate-400">A predictive machine learning model utilizing historical water level data from various monitoring posts to classify and provide early warnings for potential flood statuses in Jakarta.</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    ML Developer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 3 Months
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end card -->
+
+                    <!-- card -->
+                    <div class="tilt-card relative h-[420px] w-full max-w-[300px] mx-auto rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col justify-end p-4 shadow-2xl border border-slate-800/80 cursor-pointer group">
+                        <!-- <img alt="Gameplay Preview" src="" class="absolute top-0 left-0 w-full h-full object-cover rounded-xl opacity-40 group-hover:opacity-60 transition-opacity duration-300"> -->
+                        <div class="absolute opacity-5 top-6 left-4 uppercase text-white font-black text-5xl select-none">PYTHON</div>
+                        <div class="relative flex flex-col gap-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-700/50 shadow-xl p-4 preserve-3d" style="transform: translateZ(50px);">
+                            <div class="bg-emerald-600 w-12 h-8 rounded-md absolute -top-4 right-4 text-white font-bold text-xs grid place-content-center shadow-lg preserve-3d" style="transform: translateZ(20px);">
+                                TF-IDF
+                            </div>
+                            <div class="flex flex-col gap-2 text-slate-200">
+                                <div class="font-bold text-lg tracking-tight text-white">Drug Recommendation System based on Symptoms</div>
+                                <div class="text-xs text-slate-400">A content-based filtering recommendation system designed to analyze user-input symptoms via TF-IDF vectorization and suggest the most probable diseases along with relevant medications.</div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    ML Developer
+                                </div>
+                                <div class="flex gap-2 items-center text-xs text-slate-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Development: 1 Month
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end card -->
+                </div>
+                
+
+
+            </div>
+        </div>
+
+        <!-- <div class="flex flex-col gap-y-5 mt-10 border-t border-slate-800 pt-10">
+            <div>
+                <h2 class="text-xl lg:text-2xl font-bold tracking-tight text-white">FAQ (Frequently Asked Questions)</h2>
+                <p class="text-sm lg:text-lg text-slate-400">Pertanyaan umum terkait alur pengerjaan teknis proyek game</p>
+            </div>
+            
+            <div class="w-full flex flex-col gap-3">
+                <div class="border border-slate-800 bg-slate-900/50 rounded-lg p-4">
+                    <button class="w-full text-left font-semibold text-sm lg:text-base flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span>Bagaimana cara mengoptimalkan performa game casual di Unity?</span>
+                        <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="mt-2 text-sm text-slate-400 hidden transition-all">
+                        Gunakan Object Pooling untuk instansiasi objek yang berulang (seperti peluru atau rintangan), optimalkan ukuran atlas tekstur, dan batasi penggunaan fungsi berat di dalam metode Update().
+                    </div>
+                </div>
+
+                <div class="border border-slate-800 bg-slate-900/50 rounded-lg p-4">
+                    <button class="w-full text-left font-semibold text-sm lg:text-base flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span>Apakah AI bisa diintegrasikan langsung ke dalam gameplay loop?</span>
+                        <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="mt-2 text-sm text-slate-400 hidden transition-all">
+                        Sangat bisa. Baik melalui Finite State Machine (FSM) tradisional, Behavior Trees, maupun integrasi library berbasis data analitik untuk memprediksi perilaku pemain demi menyeimbangkan tingkat kesulitan game secara real-time.
+                    </div>
+                </div>
+            </div>
+        </div> -->
+
+        <section class="mt-10 border-t border-slate-800 pt-10">
+            <h3 class="text-xl lg:text-2xl font-bold tracking-tight text-white mb-6">Connect With Me</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl">
+                <a href="mailto:muhammad.haikal494972@gmail.com" class="flex items-center gap-4 p-4 bg-slate-900/60 border border-slate-800 rounded-xl hover:border-blue-500 hover:-translate-y-1 transition-all group">
+                    <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center group-hover:bg-blue-600/20 group-hover:text-blue-400 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                    </div>
+                    <span class="font-medium text-slate-300 group-hover:text-white">Email Me</span>
+                </a>
+                <a href="https://www.linkedin.com/in/muhammadhaikal-mh/" target="_blank" class="flex items-center gap-4 p-4 bg-slate-900/60 border border-slate-800 rounded-xl hover:border-blue-500 hover:-translate-y-1 transition-all group">
+                    <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center group-hover:bg-blue-600/20 group-hover:text-blue-400 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </div>
+                    <span class="font-medium text-slate-300 group-hover:text-white">LinkedIn</span>
+                </a>
+                <a href="https://github.com/muhammad-kal" target="_blank" class="flex items-center gap-4 p-4 bg-slate-900/60 border border-slate-800 rounded-xl hover:border-blue-500 hover:-translate-y-1 transition-all group">
+                    <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center group-hover:bg-blue-600/20 group-hover:text-blue-400 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                    </div>
+                    <span class="font-medium text-slate-300 group-hover:text-white">GitHub</span>
+                </a>
+                <!-- <a href="https://youtube.com" target="_blank" class="flex items-center gap-4 p-4 bg-slate-900/60 border border-slate-800 rounded-xl hover:border-red-500 hover:-translate-y-1 transition-all group">
+                    <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center group-hover:bg-red-600/20 group-hover:text-red-400 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
+                    </div>
+                    <span class="font-medium text-slate-300 group-hover:text-white">wkwkal (YouTube)</span>
+                </a> -->
+            </div>
+        </section>
+
+        <footer class="flex justify-center gap-3 text-slate-500 text-xs md:text-sm border-t border-slate-900 pt-8 mt-10">
+            <p>Made with ❤️ by Muhammad Haikal</p>
+        </footer>
+
+    </main>
+
+    <script>
+        //Efek Kartu 3D (Perspective Tilt)
+        const cards = document.querySelectorAll('.tilt-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top; 
+                
+                const cardWidth = rect.width;
+                const cardHeight = rect.height;
+                
+                const rotateX = ((cardHeight / 2) - y) / 12; 
+                const rotateY = (x - (cardWidth / 2)) / 12;
+                
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+        });
+
+        //pindahTab
+        function switchTab(engineId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            
+            document.getElementById(`panel-${engineId}`).classList.remove('hidden');
+
+            document.querySelectorAll('[role="tab"]').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+                btn.classList.add('hover:text-slate-200');
+            });
+
+            const activeBtn = document.getElementById(`btn-${engineId}`);
+            activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+            activeBtn.classList.remove('hover:text-slate-200');
+        }
+
+        //Logika FAQ
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('svg');
+            
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+    </script>
+</body>
+</html>
